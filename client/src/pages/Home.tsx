@@ -215,7 +215,7 @@ export default function Home() {
             </div>
             <p className="rounded-xl border-2 px-6 py-9 text-center font-serif font-bold" style={{ borderColor: GOLD }}>
               <span className="block text-xl leading-snug">Our services start as low as</span>{" "}
-              <span className="mt-1 block text-[33px] leading-tight sm:text-[56px]" style={{ color: GOLD }}>
+              <span className="mt-1 block whitespace-nowrap text-[28px] leading-tight sm:text-[44px] xl:text-[54px]" style={{ color: GOLD }}>
                 $149 per month.
               </span>
             </p>
