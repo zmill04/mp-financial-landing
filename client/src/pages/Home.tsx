@@ -1,365 +1,286 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Mail, Phone, Calendar, ArrowRight } from "lucide-react";
+import type { FormEvent, ReactNode } from "react";
 
-const SCHEDULE_URL =
-  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Free+Consultation+with+M+%26+P+Financial+Services&details=Free+bookkeeping+review+booked+via+mpfinancialservice.com.+Add+Google+Meet+video+conferencing+to+this+event.&add=bookkeeping%40mpfinancialservices.com";
+const EMAIL = "bookkeeping@mpfinancialservice.com";
+
+const NAVY = "#001F3F";
+const GOLD = "#C9A961";
+const CREAM = "#FAFAF8";
+const SAND = "#F5F3F0";
+const BORDER = "#E5E7EB";
+
+const services = [
+  {
+    title: "Monthly Bookkeeping & Bank Reconciliation",
+    text: "Accurate, up-to-date books every month across every account.",
+  },
+  {
+    title: "QuickBooks Setup, Cleanup & Migration",
+    text: "Online or Desktop, built right from day one, or fixed if it isn't.",
+  },
+  {
+    title: "Financial Statement Preparation",
+    text: "Clear monthly P&L and balance sheet reporting you can act on.",
+  },
+  {
+    title: "Accounts Payable & Receivable",
+    text: "Bills paid on time, invoices tracked, cash flow kept visible.",
+  },
+  {
+    title: "Payroll Coordination",
+    text: "Support alongside ADP, Gusto, or QuickBooks Payroll.",
+  },
+  {
+    title: "Tax-Ready, Year-Round",
+    text: "Books kept clean and current so tax season holds no surprises.",
+  },
+];
+
+const team = [
+  { name: "Nathan L. Palfreyman", photo: "/images/founder-nathan.png" },
+  { name: "Zane J. Miller", photo: "/images/founder-zane.png" },
+];
+
+const certifications = [
+  { src: "/images/cert-qbo.png", alt: "Intuit QuickBooks Online Certified ProAdvisor" },
+  { src: "/images/cert-advanced-qbo.png", alt: "Intuit Advanced QuickBooks Online Certified ProAdvisor" },
+  { src: "/images/cert-payroll.png", alt: "Intuit QuickBooks Payroll Certified ProAdvisor" },
+];
+
+const needs = [
+  "Monthly bookkeeping",
+  "QuickBooks setup, cleanup or migration",
+  "Financial statements",
+  "Accounts payable and receivable",
+  "Payroll coordination",
+  "Getting tax-ready",
+  "Not sure yet",
+];
+
+const focusRing =
+  "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#C9A961]";
+const goldButton = `bg-[#C9A961] hover:bg-[#DBC07F] active:bg-[#B8964B] text-[#001F3F] font-bold transition-colors ${focusRing}`;
+const field = `block w-full rounded border border-[#6B7A8A] bg-white px-3.5 text-[17px] text-[#001F3F] ${focusRing}`;
+const label = "mb-1.5 block font-bold";
+
+function SectionTitle({ children }: { children: ReactNode }) {
+  return (
+    <div className="text-center">
+      <h2 className="font-serif text-[32px] font-bold leading-tight" style={{ color: NAVY }}>
+        {children}
+      </h2>
+      <div className="mx-auto mt-3.5 h-[3px] w-14 rounded-full" style={{ backgroundColor: GOLD }} />
+    </div>
+  );
+}
+
+/** Opens the visitor's email app with their answers filled in. */
+function sendRequest(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const body = ["Name", "Business", "Email", "Service", "Best times to talk"]
+    .map(key => `${key}: ${data.get(key) || "(blank)"}`)
+    .join("\r\n");
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+    "Free consultation request"
+  )}&body=${encodeURIComponent(body)}`;
+}
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#FAFAF8" }}>
+    <div className="min-h-screen text-[17px] leading-relaxed" style={{ backgroundColor: CREAM, color: "#374151" }}>
       {/* ===== HEADER ===== */}
-      <header className="sticky top-0 z-50 border-b" style={{ backgroundColor: "#FAFAF8", borderColor: "#E8E6E1" }}>
-        <div className="container flex items-center justify-between py-4">
-          {/* Logo - Actual Logo Image */}
-          <div className="flex items-center gap-3">
-            <img 
-              src="/images/mp-logo.png"
-              alt="M & P Financial Services"
-              className="h-14 w-auto"
-            />
-            <span className="font-serif font-bold text-lg sm:text-xl" style={{ color: "#001F3F" }}>
-              M&amp;P Financial Services, LLC
-            </span>
-          </div>
-          
-          {/* CTA Button */}
-          <Button 
-            asChild
-            className="font-semibold border-2"
-            style={{ backgroundColor: "#C9A961", color: "#FFFFFF", borderColor: "#C9A961" }}
-            size="sm"
-          >
-            <a href="#contact">Get Started</a>
-          </Button>
-        </div>
+      <header className="mx-auto flex max-w-[1208px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-4">
+        <a href="/" className={`flex items-center gap-3.5 ${focusRing}`} style={{ color: NAVY }}>
+          <img src="/images/mp-logo.png" alt="" className="h-[53px] w-[52px]" />
+          <span className="font-serif text-lg font-bold leading-tight">M&amp;P Financial Services, LLC</span>
+        </a>
+        <nav aria-label="Main" className="flex flex-wrap gap-x-[26px] text-base font-bold" style={{ color: NAVY }}>
+          {[
+            ["Services", "#services"],
+            ["Team", "#team"],
+            ["Pricing", "#pricing"],
+            ["Contact us", "#contact"],
+          ].map(([text, href]) => (
+            <a key={href} href={href} className={`py-2.5 hover:text-[#7A5E1E] ${focusRing}`}>
+              {text}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      {/* ===== HERO SECTION ===== */}
-      <section className="relative py-24 sm:py-40 overflow-hidden">
-        {/* Blurred background image */}
-        <div
-          className="absolute inset-0 scale-110 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/images/hero-bg.jpeg)",
-            filter: "blur(8px)",
-          }}
-        ></div>
-        {/* Overlay to keep text legible, fading to solid at top/bottom so it blends into the sections around it */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, #FAFAF8 0%, rgba(250,250,248,0.65) 18%, rgba(250,250,248,0.65) 75%, #FAFAF8 100%)",
-          }}
-        ></div>
-
-        <div className="container max-w-4xl mx-auto px-4 relative z-10">
-          <div className="space-y-8 text-center">
-            {/* Eyebrow */}
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight" style={{ color: "#C9A961" }}>
+      <main>
+        {/* ===== HERO ===== */}
+        <section className="relative overflow-hidden">
+          <img
+            src="/images/hero-bg.jpeg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-[50%_78%]"
+          />
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(250, 250, 248, 0.55)" }} />
+          <div className="relative mx-auto max-w-3xl px-6 pb-32 pt-26 text-center">
+            <p className="mb-3 font-serif text-2xl font-bold leading-tight" style={{ color: "#6B5118" }}>
               Grow Your Business.
             </p>
-
-            {/* Headline */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold leading-tight tracking-tight" style={{ color: "#001F3F" }}>
-              Your Books. Clear. Accurate. Simple.
+            <h1
+              className="mb-[30px] font-serif text-[32px] font-bold leading-tight sm:text-[44px]"
+              style={{ color: NAVY }}
+            >
+              Your Books. Clear.
+              <br />
+              Accurate. Simple.
             </h1>
-            
-            {/* CTA Button */}
-            <div className="pt-6">
-              <Button 
-                asChild
-                size="lg"
-                className="font-semibold text-base px-10 py-7 rounded-lg border-2 shadow-sm hover:shadow-md transition-all"
-                style={{ backgroundColor: "#C9A961", color: "#FFFFFF", borderColor: "#C9A961" }}
-              >
-                <a href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-                  Schedule a Free Consultation
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </a>
-              </Button>
-            </div>
+            <a href="#contact" className={`inline-block rounded-lg px-[26px] py-[15px] text-base leading-tight ${goldButton}`}>
+              Schedule a Free Consultation
+            </a>
           </div>
-        </div>
-        
-        {/* Decorative line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "linear-gradient(to right, transparent, #C9A961, transparent)" }}></div>
-      </section>
+        </section>
 
-      {/* ===== SERVICES SECTION ===== */}
-      <section className="py-24 sm:py-32">
-        <div className="container max-w-5xl mx-auto px-4">
-          <div className="space-y-16">
-            {/* Section Title */}
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold" style={{ color: "#001F3F" }}>
-                Our Services
-              </h2>
-              <div className="flex justify-center">
-                <div className="w-16 h-1 rounded-full" style={{ backgroundColor: "#C9A961" }}></div>
+        {/* ===== SERVICES ===== */}
+        <section id="services" className="mx-auto max-w-[1088px] px-6 py-18">
+          <SectionTitle>Our Services</SectionTitle>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map(({ title, text }) => (
+              <div key={title} className="rounded-xl border bg-white p-6" style={{ borderColor: BORDER }}>
+                <h3 className="mb-2.5 font-serif text-lg font-bold leading-snug" style={{ color: NAVY }}>
+                  {title}
+                </h3>
+                <p className="text-base">{text}</p>
               </div>
-            </div>
-            
-            {/* Services Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Service 1 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  Monthly Bookkeeping & Bank Reconciliation
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Accurate, up-to-date books every month across every account.
-                </p>
-              </Card>
-              
-              {/* Service 2 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  QuickBooks Setup, Cleanup & Migration
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Online or Desktop, built right from day one, or fixed if it isn't.
-                </p>
-              </Card>
-              
-              {/* Service 3 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  Financial Statement Preparation
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Clear monthly P&amp;L and balance sheet reporting you can act on.
-                </p>
-              </Card>
-
-              {/* Service 4 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  Accounts Payable & Receivable
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Bills paid on time, invoices tracked, cash flow kept visible.
-                </p>
-              </Card>
-
-              {/* Service 5 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  Payroll Coordination
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Support alongside ADP, Gusto, or QuickBooks Payroll.
-                </p>
-              </Card>
-
-              {/* Service 6 */}
-              <Card className="p-6 border-2" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>
-                  Tax-Ready, Year-Round
-                </h3>
-                <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                  Books kept clean and current so tax season holds no surprises.
-                </p>
-              </Card>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ===== MEET THE FOUNDERS SECTION ===== */}
-      <section className="py-24 sm:py-32" style={{ backgroundColor: "#F5F3F0" }}>
-        <div className="container max-w-5xl mx-auto px-4">
-          <div className="space-y-16">
-            {/* Section Title */}
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold" style={{ color: "#001F3F" }}>
-                Meet the Team
-              </h2>
-              <div className="flex justify-center">
-                <div className="w-16 h-1 rounded-full" style={{ backgroundColor: "#C9A961" }}></div>
-              </div>
-              <p className="text-lg font-light" style={{ color: "#6B7280" }}>
-                Two accounting graduates dedicated to your success
-              </p>
+        {/* ===== TEAM ===== */}
+        <section id="team" style={{ backgroundColor: SAND }}>
+          <div className="mx-auto max-w-[808px] px-6 py-18">
+            <SectionTitle>Meet Us</SectionTitle>
+            <p className="mb-8 mt-4 text-center">Two accounting graduates dedicated to your success</p>
+            <div className="flex justify-center gap-7">
+              {team.map(({ name, photo }) => (
+                <figure key={name} className="min-w-0 max-w-[300px] flex-1">
+                  <img src={photo} alt={name} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
+                  <figcaption className="mt-3 text-center font-serif font-bold leading-snug" style={{ color: NAVY }}>
+                    {name}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-            
-            {/* Founders Grid */}
-            <div className="grid sm:grid-cols-2 gap-10 items-center">
-              {/* Founder 1 Photo */}
-              <div className="flex flex-col items-center">
-                <img 
-                  src="/images/founder-nathan.png" 
-                  alt="Founder 1" 
-                  className="w-full aspect-square rounded-lg border-2 object-cover"
-                  style={{ borderColor: "#E8E6E1" }}
-                />
-                <p className="mt-4 text-lg font-serif font-bold" style={{ color: "#001F3F" }}>
-                  Nathan L. Palfreyman
-                </p>
-              </div>
-              
-              {/* Founder 2 Photo */}
-              <div className="flex flex-col items-center">
-                <img 
-                  src="/images/founder-zane.png" 
-                  alt="Founder 2" 
-                  className="w-full aspect-square rounded-lg border-2 object-cover"
-                  style={{ borderColor: "#E8E6E1" }}
-                />
-                <p className="mt-4 text-lg font-serif font-bold" style={{ color: "#001F3F" }}>
-                  Zane J. Miller
-                </p>
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div className="text-center space-y-6">
-              <div className="flex flex-wrap justify-center items-center gap-10 sm:gap-16">
-                <img
-                  src="/images/cert-qbo.png"
-                  alt="Intuit QuickBooks Online Certified ProAdvisor"
-                  className="h-36 sm:h-44 w-auto drop-shadow-md"
-                />
-                <img
-                  src="/images/cert-advanced-qbo.png"
-                  alt="Intuit Advanced QuickBooks Online Certified ProAdvisor"
-                  className="h-36 sm:h-44 w-auto drop-shadow-md"
-                />
-                <img
-                  src="/images/cert-payroll.png"
-                  alt="Intuit QuickBooks Payroll Certified ProAdvisor"
-                  className="h-36 sm:h-44 w-auto drop-shadow-md"
-                />
-              </div>
-            </div>
-            
-            {/* Team Bio */}
-            <div className="rounded-lg border-2 p-10 sm:p-12 space-y-6" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-              <h3 className="text-2xl font-serif font-bold text-center" style={{ color: "#001F3F" }}>
+            <div className="mt-12 space-y-3.5 rounded-xl border bg-white px-7 py-8 text-base" style={{ borderColor: BORDER }}>
+              <h3 className="text-center font-serif text-[22px] font-bold" style={{ color: NAVY }}>
                 Our Mission Statement
               </h3>
-              <p className="text-lg leading-relaxed font-light" style={{ color: "#4B5563" }}>
-                At M&amp;P Financial Services, our mission is to provide small business owners with accurate, organized, and affordable bookkeeping, without the high rates.
+              <p>
+                At M&amp;P Financial Services, our mission is to provide small business owners with accurate, organized,
+                and affordable bookkeeping, without the high rates.
               </p>
-              <p className="text-lg leading-relaxed font-light" style={{ color: "#4B5563" }}>
-                We started M&amp;P after seeing owners struggle with scattered spreadsheets, mismatched records, and tax-time stress. With our accounting education, professional experience, and two sets of eyes reviewing your books, we bring clarity and precision to your finances.
+              <p>
+                We started M&amp;P after seeing owners struggle with scattered spreadsheets, mismatched records, and
+                tax-time stress. With our accounting education, professional experience, and two sets of eyes reviewing
+                your books, we bring clarity and precision to your finances.
               </p>
-              <p className="text-lg leading-relaxed font-light" style={{ color: "#4B5563" }}>
-                We treat your business like our own, giving you clean records, clear financial insights, and peace of mind so you can focus on what you do best: running your business.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== PRICING SECTION ===== */}
-      <section className="py-12 sm:py-16">
-        <div className="container max-w-3xl mx-auto px-4">
-          <div className="space-y-8">
-            {/* Section Title */}
-            <div className="text-center space-y-3">
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold" style={{ color: "#001F3F" }}>
-                Pricing
-              </h2>
-              <div className="flex justify-center">
-                <div className="w-16 h-1 rounded-full" style={{ backgroundColor: "#C9A961" }}></div>
-              </div>
-              <p className="text-lg font-light" style={{ color: "#6B7280" }}>
-                Transparent pricing based on your needs
-              </p>
-            </div>
-
-            {/* Pricing Card */}
-            <div className="rounded-lg border-2 p-8 sm:p-10 text-center space-y-3" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-              <p className="text-2xl sm:text-3xl font-light" style={{ color: "#1F2937" }}>
-                Our services start as low as{" "}
-                <span className="font-serif font-bold" style={{ color: "#C9A961" }}>
-                  $149 per month
-                </span>
-                .
-              </p>
-              <p className="leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                Pricing varies based on the services you request and the complexity of your needs. Contact us for a personalized quote.
+              <p>
+                We treat your business like our own, giving you clean records, clear financial insights, and peace of
+                mind so you can focus on what you do best: running your business.
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ===== CONTACT CTA SECTION ===== */}
-      <section id="contact" className="py-24 sm:py-32" style={{ backgroundColor: "#F5F3F0" }}>
-        <div className="container max-w-4xl mx-auto px-4">
-          <div className="space-y-16">
-            {/* Section Title */}
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold" style={{ color: "#001F3F" }}>
-                Ready to Get Started?
-              </h2>
-              <p className="text-lg max-w-2xl mx-auto leading-relaxed font-light" style={{ color: "#6B7280" }}>
-                Let's talk about your bookkeeping and how we can help. Schedule a free consultation with us.
-              </p>
-            </div>
-            
-            {/* Contact Options Grid */}
-            <div className="grid sm:grid-cols-3 gap-6">
-              {/* Phone */}
-              <Card className="p-8 border-2 text-center" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "rgba(201, 169, 97, 0.12)" }}>
-                  <Phone className="w-10 h-10" style={{ color: "#C9A961" }} />
-                </div>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>Call</h3>
-                <a href="tel:+12085146971" className="font-semibold text-lg" style={{ color: "#C9A961" }}>
+        {/* ===== PRICING ===== */}
+        <section id="pricing" className="mx-auto max-w-[728px] px-6 py-18 text-center">
+          <SectionTitle>Pricing</SectionTitle>
+          <p className="mb-6 mt-4">Transparent pricing based on your needs</p>
+          <p className="mb-2.5 font-serif text-[23px] font-bold leading-snug" style={{ color: NAVY }}>
+            Our services start as low as $149 per month.
+          </p>
+          <p className="text-base">
+            Pricing varies based on the services you request and the complexity of your needs. Contact us for a
+            personalized quote.
+          </p>
+        </section>
+
+        {/* ===== CONTACT ===== */}
+        <section id="contact" style={{ backgroundColor: SAND }}>
+          <div className="mx-auto max-w-[728px] px-6 py-18">
+            <SectionTitle>Ready to Get Started?</SectionTitle>
+            <p className="mx-auto mb-5 mt-4 max-w-[520px] text-center">
+              Let's talk about your bookkeeping and how we can help. Schedule a free consultation with us.
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 text-center">
+              <div>
+                <span className="block text-[15px] leading-snug">Call</span>
+                <a
+                  href="tel:+12085146971"
+                  className={`inline-block py-2 font-bold underline underline-offset-4 ${focusRing}`}
+                  style={{ color: NAVY }}
+                >
                   (208) 514-6971
                 </a>
-              </Card>
-              
-              {/* Email */}
-              <Card className="p-8 border-2 text-center" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "rgba(201, 169, 97, 0.12)" }}>
-                  <Mail className="w-10 h-10" style={{ color: "#C9A961" }} />
-                </div>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>Email</h3>
-                <a href="mailto:bookkeeping@mpfinancialservices.com" className="font-semibold text-lg break-all block text-center" style={{ color: "#C9A961" }}>
-                  bookkeeping@mpfinancialservices.com
+              </div>
+              <div>
+                <span className="block text-[15px] leading-snug">Email</span>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className={`inline-block break-all py-2 font-bold underline underline-offset-4 ${focusRing}`}
+                  style={{ color: NAVY }}
+                >
+                  {EMAIL}
                 </a>
-              </Card>
-              
-              {/* Schedule */}
-              <Card className="p-8 border-2 text-center" style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E6E1" }}>
-                <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "rgba(201, 169, 97, 0.12)" }}>
-                  <Calendar className="w-10 h-10" style={{ color: "#C9A961" }} />
-                </div>
-                <h3 className="text-xl font-serif font-bold mb-3" style={{ color: "#001F3F" }}>Schedule</h3>
-                <a href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-lg" style={{ color: "#C9A961" }}>
-                  Book a Call
-                </a>
-              </Card>
+              </div>
             </div>
-            
-            {/* Final CTA Button */}
-            <div className="flex justify-center pt-4">
-              <Button 
-                asChild
-                size="lg"
-                className="font-semibold text-base px-10 py-7 rounded-lg border-2 shadow-sm hover:shadow-md transition-all"
-                style={{ backgroundColor: "#C9A961", color: "#FFFFFF", borderColor: "#C9A961" }}
-              >
-                <a href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-                  Schedule Your Free Consultation
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </a>
-              </Button>
-            </div>
+
+            <form
+              onSubmit={sendRequest}
+              className="mt-7 space-y-[18px] rounded-xl border bg-white p-7 text-base"
+              style={{ borderColor: BORDER, color: NAVY }}
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="f-name" className={label}>Your name</label>
+                  <input id="f-name" name="Name" type="text" autoComplete="name" required className={`h-12 ${field}`} />
+                </div>
+                <div>
+                  <label htmlFor="f-business" className={label}>Business name</label>
+                  <input id="f-business" name="Business" type="text" autoComplete="organization" className={`h-12 ${field}`} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="f-email" className={label}>Email</label>
+                <input id="f-email" name="Email" type="email" autoComplete="email" required className={`h-12 ${field}`} />
+              </div>
+              <div>
+                <label htmlFor="f-service" className={label}>What do you need?</label>
+                <select id="f-service" name="Service" className={`h-12 ${field}`}>
+                  {needs.map(need => (
+                    <option key={need}>{need}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="f-times" className={label}>Best times to talk</label>
+                <textarea id="f-times" name="Best times to talk" rows={2} className={`py-3 ${field}`} />
+              </div>
+              <button type="submit" className={`min-h-[54px] w-full cursor-pointer rounded px-7 py-3.5 leading-tight ${goldButton}`}>
+                Email my request
+              </button>
+              <p className="text-sm" style={{ color: "#4B5B6C" }}>
+                Opens in your email app. Please leave out account numbers and passwords.
+              </p>
+            </form>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* ===== CERTIFICATIONS ===== */}
+        <section aria-label="Certifications" className="flex justify-center gap-[22px] px-6 py-11">
+          {certifications.map(({ src, alt }) => (
+            <img key={src} src={src} alt={alt} loading="lazy" className="h-[100px] w-[92px]" />
+          ))}
+        </section>
+      </main>
 
       {/* ===== FOOTER ===== */}
-      <footer className="py-10 border-t text-center text-sm font-light" style={{ backgroundColor: "#FAFAF8", borderColor: "#E8E6E1", color: "#9CA3AF" }}>
-        <div className="container">
-          <p>&copy; 2026 M & P Financial Services. All rights reserved.</p>
-        </div>
+      <footer className="text-sm" style={{ backgroundColor: NAVY, color: "#D5DDE6" }}>
+        <p className="mx-auto max-w-[1208px] px-6 py-5">&copy; 2026 M &amp; P Financial Services. All rights reserved.</p>
       </footer>
     </div>
   );
